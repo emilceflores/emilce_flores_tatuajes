@@ -1,0 +1,848 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=New+Rocker&display=swap');
+
+:root {
+    --rojo: #bd0027;
+    --vino: #650014;
+    --negro: #050505;
+    --blanco: #f5eee8;
+    --dorado: #d6b66e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'Montserrat', 'Alexandria', sans-serif;
+    overflow-x: hidden;
+}
+
+/* CONTROL DE VISTAS */
+.vista {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.vista.activa {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/*ENCABEZADO*/
+
+.encabezado { 
+    width: 100%;
+    height: 65px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000;
+    border-bottom: 1px solid var(--rojo);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Alexandria', sans-serif;
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--rojo);
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.navegacion a {
+    font-family: 'Alexandria', sans-serif;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.navegacion a:hover {
+    color: var(--rojo);
+}
+
+
+/* PORTADA PRINCIPAL*/
+
+.portada {
+    width: 100%;
+    min-height: 430px;
+    font-family: 'Alexandria', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #080808;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("images/fondo-principal.jpg");
+    background-size: cover;
+    background-position: center;
+    border-bottom: 2px solid var(--rojo);
+}
+
+.portada-contenido {
+    max-width: 800px;
+    padding: 40px;
+}
+
+.portada h1 {
+    font-family: 'New Rocker', cursive;
+    font-size: 65px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--rojo);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 12px #000;
+}
+
+.portada p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.boton-portada {
+    display: inline-block;
+    background-color: var(--rojo);
+    color: white;
+    padding: 13px 32px;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-portada:hover {
+    background-color: #800018;
+    transform: scale(1.05);
+}
+
+
+/* SECCIÓN ARTISTAS DESTACADOS Y FONDO COMÚN*/
+
+.artistas, .seccion-fondo {
+    width: 100%;
+    min-height: calc(100vh - 130px);
+    padding: 55px 0 70px;
+    background-color: #080808;
+    background-image: linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.88)),
+        url("images/fondo-artistas.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.titulo-seccion h2 {
+    font-family: 'New Rocker', cursive;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--blanco);
+}
+
+.contenedor-artistas {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.tarjeta-artista {
+    width: 78%;
+    max-width: 1250px;
+    height: 330px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-artista:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0 25px rgba(189, 0, 39, 0.35);
+}
+
+.tarjeta-artista.izquierda {
+    align-self: flex-end;
+    margin-right: 1cm;
+    flex-direction: row;
+    background: linear-gradient(
+        90deg,
+        #020202 0%,
+        #080808 25%,
+        #250008 50%,
+        #650014 78%,
+        #bd0027 100%
+    );
+}
+
+.tarjeta-artista.derecha {
+    align-self: flex-start;
+    margin-left: 1cm;
+    margin-right: 1cm;
+    flex-direction: row;
+    background: linear-gradient(
+        90deg,
+        #bd0027 0%,
+        #650014 22%,
+        #250008 50%,
+        #080808 75%,
+        #020202 100%
+    );
+}
+
+.informacion-artista {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px;
+}
+
+.tarjeta-artista.izquierda .informacion-artista {
+    order: 1;
+    align-items: flex-end;
+    text-align: right;
+    padding-right: 35px;
+}
+
+.tarjeta-artista.derecha .informacion-artista {
+    order: 2;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 35px;
+}
+
+.informacion-artista h3 {
+    color: var(--blanco);
+    font-family: 'Alexandria', sans-serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.informacion-artista span {
+    color: var(--dorado);
+    font-family: 'New Rocker', cursive;
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.foto-artista {
+    width: 28%;
+    max-width: 245px;
+    min-width: 190px;
+    height: 92%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+    border: 3px solid var(--rojo);
+    border-radius: 10px;
+}
+
+.tarjeta-artista.izquierda .foto-artista {
+    order: 2;
+    margin-right: 8px;
+}
+
+.tarjeta-artista.derecha .foto-artista {
+    order: 1;
+    margin-left: 8px;
+}
+
+.foto-artista img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.foto-placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #303030, #111);
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* FILTRAR ARTISTAS*/
+
+.contenedor-filtro {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.filtro-formulario {
+    flex: 1;
+    max-width: 380px;
+}
+
+.filtro-formulario h2 {
+    font-family: 'New Rocker', cursive;
+    font-size: 42px;
+    font-weight: 400;
+    color: var(--blanco);
+    margin-bottom: 10px;
+}
+
+.filtro-formulario p {
+    font-family: 'Alexandria', sans-serif;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.campo-filtro {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-filtro label {
+    font-family: 'New Rocker', cursive;
+    font-size: 16px;
+    color: var(--blanco);
+}
+
+.campo-filtro select {
+    background: rgba(10, 10, 10, 0.85);
+    border: 1.5px solid var(--rojo);
+    color: var(--blanco);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Collage geométrico  */
+.filtro-collage {
+    flex: 1.5;
+    position: relative;
+    height: 380px;
+    border: 1.5px solid var(--rojo);
+    border-radius: 22px;
+    background-color: #050505;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.collage-item {
+    position: absolute;
+    inset: 12px;
+    background: linear-gradient(135deg, #240008, #0c0c0c);
+    transition: filter 0.3s ease;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.collage-item:hover {
+    filter: brightness(1.2);
+}
+/* .c se rerfiere a los elementos del collage */
+.c1 { clip-path: polygon(0% 0%, 8% 0%, 17% 45%, 8% 85%, 0% 85%); }
+.c2 { clip-path: polygon(0% 100%, 9% 87%, 20% 53%, 35% 100%); }
+.c3 { clip-path: polygon(10% 0%, 38% 0%, 67% 100%, 38% 100%, 21% 48%); }
+.c4 { clip-path: polygon(41% 0%, 76% 0%, 87% 28%, 62% 58%); }
+.c5 { clip-path: polygon(63% 61%, 89% 31%, 98% 42%, 98% 96%, 72% 96%); }
+.c6 { clip-path: polygon(79% 0%, 98% 0%, 98% 36%, 90% 26%); }
+
+
+/* DIRECTORIO DE ARTISTAS*/
+
+.contenedor-directorio {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.directorio-header h2 {
+    font-family: 'New Rocker', cursive;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.directorio-header p {
+    font-family: 'Alexandria', sans-serif;
+    color: #ccc;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.barras-busqueda {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.barras-busqueda input {
+    background: transparent;
+    border: 1px solid var(--rojo);
+    border-radius: 6px;
+    padding: 7px 14px;
+    color: white;
+    width: 220px;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.grid-artistas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card-directorio {
+    display: flex;
+    align-items: center;
+    height: 195px;
+    border-radius: 14px;
+    padding: 10px 16px 10px 10px;
+    background: linear-gradient(90deg, #650014 0%, #3a000b 55%, #0a0a0a 100%);
+    border: 1px solid var(--rojo);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card-directorio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(189, 0, 39, 0.4);
+}
+
+.card-directorio img {
+    width: 145px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #141414;
+}
+
+.card-info {
+    flex: 1;
+    height: 100%;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.card-info h3 {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--blanco);
+    line-height: 1.1;
+}
+
+.card-info .apellido {
+    font-family: 'New Rocker', cursive;
+    color: var(--rojo);
+    font-size: 23px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.card-info .detalles {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 10px;
+    color: #ddd;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.card-info .ver-perfil {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-family: 'Alexandria', sans-serif;
+    color: var(--rojo);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/*PERFIL Y PORTAFOLIO DINÁMICO*/
+
+.contenedor-perfil {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.btn-volver {
+    background: transparent;
+    border: 1px solid var(--rojo);
+    color: var(--blanco);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-family: 'Alexandria', sans-serif;
+    cursor: pointer;
+    margin-bottom: 25px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.btn-volver:hover {
+    background: var(--rojo);
+}
+
+.perfil-cabecera {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.perfil-foto-principal {
+    width: 260px;
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--rojo);
+    flex-shrink: 0;
+    background: #141414;
+}
+
+.perfil-foto-principal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perfil-datos {
+    flex: 1;
+    padding-top: 10px;
+}
+
+.perfil-datos h2 {
+    font-family: 'New Rocker', cursive;
+    color: var(--rojo);
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.perfil-datos p {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.whatsapp-link {
+    display: inline-block;
+    font-family: 'Alexandria', sans-serif;
+    color: var(--blanco);
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.whatsapp-link:hover {
+    color: var(--rojo);
+}
+
+.portafolio-titulo {
+    font-family: 'New Rocker', cursive;
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* GALERÍA  SIN GRILLA FIJA:
+   Se adapta automáticamente según las fotos que agregue */
+.portafolio-dinamico {
+    column-count: 4;
+    column-gap: 16px;
+    width: 100%;
+}
+
+.portafolio-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--rojo);
+    background: #111;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portafolio-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(189, 0, 39, 0.35);
+}
+
+.portafolio-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+}
+
+.estudio-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    border-top: 1px solid #33000a;
+    padding-top: 35px;
+    margin-top: 40px;
+}
+
+.estudio-info h3 {
+    font-family: 'New Rocker', cursive;
+    color: var(--rojo);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.estudio-info p {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 18px;
+}
+
+.horario-box {
+    border: 1.5px solid var(--rojo);
+    border-radius: 10px;
+    padding: 12px 22px;
+    display: inline-block;
+    background: rgba(15, 0, 3, 0.8);
+}
+
+.horario-box strong {
+    display: block;
+    font-family: 'New Rocker', cursive;
+    color: var(--rojo);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.horario-box span {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 13px;
+}
+
+.estudio-mapa {
+    width: 380px;
+    height: 160px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--rojo);
+}
+
+
+/* PIE DE PÁGINA*/
+
+.pie-pagina {
+    width: 100%;
+    padding: 25px;
+    background-color: #000;
+    border-top: 1px solid #4b0010;
+    text-align: center;
+}
+
+.pie-pagina p {
+    color: #888;
+    font-size: 11px;
+}
+/* ==========================================
+   VISTA 5: GUÍA DE CUIDADOS
+========================================== */
+
+.contenedor-cuidados {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.cuidados-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 45px;
+}
+
+.cuidados-header h2 {
+    font-family: 'New Rocker', cursive;
+    font-size: 42px;
+    font-weight: 400;
+    color: var(--blanco);
+    margin-bottom: 10px;
+}
+
+.cuidados-header p {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.grid-cuidados {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.tarjeta-cuidado {
+    background: linear-gradient(145deg, #2b0009 0%, #0d0003 50%, #050505 100%);
+    border: 1.5px solid var(--rojo);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-cuidado:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(189, 0, 39, 0.35);
+}
+
+.cuidado-etapa {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+.tarjeta-cuidado h3 {
+    font-family: 'New Rocker', cursive;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--rojo);
+    margin-bottom: 16px;
+}
+
+.tarjeta-cuidado ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-cuidado li {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 13px;
+    color: #e5ded8;
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+}
+
+.tarjeta-cuidado li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--rojo);
+    font-size: 11px;
+}
+
+.tarjeta-cuidado li strong {
+    color: var(--blanco);
+    font-weight: 600;
+}
+
+.cuidados-cta {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #33000a;
+}
+
+.cuidados-cta p {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 850px) {
+    .grid-cuidados {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RESPONSIVE es para que la página se vea bien en pantallas más pequeñas*/
+
+@media (max-width: 950px) {
+    .grid-artistas { grid-template-columns: 1fr; }
+    .contenedor-filtro, .estudio-seccion { flex-direction: column; }
+    .portafolio-dinamico { column-count: 3; }
+    .tarjeta-artista { width: 92%; height: 240px; }
+    .estudio-mapa { width: 100%; }
+}
+
+@media (max-width: 650px) {
+    .perfil-cabecera { flex-direction: column; }
+    .portafolio-dinamico { column-count: 2; }
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tinta La Paz | Tu piel, tu historia</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- TIPOGRAFÍAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;500;600;700;800&family=New+Rocker&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="#inicio" class="logo" onclick="mostrarVista('inicio')">
+            TINTA <span>LA PAZ</span>
+        </a>
+
+        <nav class="navegacion">
+            <a href="#inicio" onclick="mostrarVista('inicio')">Inicio</a>
+            <a href="#artistas" onclick="mostrarVista('directorio')">Artistas</a>
+            <a href="#cuidados" onclick="mostrarVista('cuidados')">Cuidados</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- VISTA 1: INICIO / EXPLORAR WEB-->
+        <div id="vista-inicio" class="vista activa">
+
+            <!-- PORTADA PRINCIPAL -->
+            <section class="portada" id="inicio">
+                <div class="portada-contenido">
+                    <h1>
+                        TU PIEL<br>
+                        TU HISTORIA.
+                    </h1>
+                    <p>
+                        Encuentra al artista que entiende tus ideas
+                        y convierte tu piel en arte.
+                    </p>
+                    <a href="#filtrar" class="boton-portada" onclick="mostrarVista('filtrar')">
+                        DESCUBRIR ARTISTAS
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- ARTISTAS DESTACADOS -->
+            <section class="artistas" id="artistas">
+                <div class="titulo-seccion">
+                    <h2>ARTISTAS DESTACADOS</h2>
+                </div>
+                <div class="contenedor-artistas">
+                    <!-- ARTISTA 1 -->
+                    <article class="tarjeta-artista izquierda" onclick="abrirPerfil('winsdor')">
+                        <div class="informacion-artista">
+                            <h3>WINSDOR</h3>
+                            <span>TORREZ</span>
+                        </div>
+                        <div class="foto-artista">
+                            <img src="images/windsor.jpg"
+                                 alt="Windsor Torrez"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="foto-placeholder">FOTO DEL ARTISTA</div>
+                        </div>
+                    </article>
+
+                    <!-- ARTISTA 2 -->
+                    <article class="tarjeta-artista derecha" onclick="abrirPerfil('andres')">
+                        <div class="foto-artista">
+                            <img src="images/andres.jpg"
+                                 alt="Andrés Porras"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="foto-placeholder">FOTO DEL ARTISTA</div>
+                        </div>
+                        <div class="informacion-artista">
+                            <h3>ANDRES</h3>
+                            <span>PORRAS</span>
+                        </div>
+                    </article>
+
+                    <!-- ARTISTA 3 -->
+                    <article class="tarjeta-artista izquierda" onclick="abrirPerfil('josman')">
+                        <div class="informacion-artista">
+                            <h3>JOSMAN</h3>
+                            <span>TATTOOER</span>
+                        </div>
+                        <div class="foto-artista">
+                            <img src="images/josman.jpg"
+                                 alt="Josman Tattooer"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="foto-placeholder">FOTO DEL ARTISTA</div>
+                        </div>
+                    </article>
+
+                    <!-- ARTISTA 4 -->
+                    <article class="tarjeta-artista derecha" onclick="abrirPerfil('matt')">
+                        <div class="foto-artista">
+                            <img src="images/matt.jpg"
+                                 alt="Matt Piercer"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="foto-placeholder">FOTO DEL ARTISTA</div>
+                        </div>
+                        <div class="informacion-artista">
+                            <h3>MATT</h3>
+                            <span>PIERCER</span>
+                        </div>
+                    </article>
+
+                    <!-- ARTISTA 5 -->
+                    <article class="tarjeta-artista izquierda" onclick="abrirPerfil('mateo')">
+                        <div class="informacion-artista">
+                            <h3>MATEO</h3>
+                            <span>NOGALES</span>
+                        </div>
+                        <div class="foto-artista">
+                            <img src="images/mateo.jpg"
+                                 alt="Mateo Nogales"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="foto-placeholder">FOTO DEL ARTISTA</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VISTA 2: FILTRAR ARTISTAS-->
+        <section id="vista-filtrar" class="vista seccion-fondo">
+
+            <div class="contenedor-filtro">
+                <div class="filtro-formulario">
+                    <h2>FILTRAR ARTISTAS</h2>
+                    <p>Encuentra especialistas según tus preferencias</p>
+                    <div class="campo-filtro">
+                        <label for="filtro-especialidad">Especialidad</label>
+                        <select id="filtro-especialidad">
+                            <option value="todos">Todas</option>
+                            <option value="Fine Line">Fine Line</option>
+                            <option value="Realismo">Realismo</option>
+                            <option value="Black And Grey">Black And Grey</option>
+                            <option value="Full Color">Full Color</option>
+                            <option value="Piercing">Piercing</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-filtro">
+                        <label for="filtro-zona">Zona</label>
+                        <select id="filtro-zona">
+                            <option value="todas">Todas</option>
+                            <option value="Sopocachi">Sopocachi - La Paz</option>
+                            <option value="Los Andes">Los Andes - El Alto</option>
+                            <option value="Miraflores">Miraflores - La Paz</option>
+                            <option value="Zona Sur">Zona Sur - La Paz</option>
+                        </select>
+                    </div>
+                    <button class="boton-portada" onclick="aplicarFiltros()">
+                        Mostrar Resultados
+                    </button>
+                </div>
+
+                <!-- Collage geométrico fotos -->
+                <div class="filtro-collage">
+                    <div class="collage-item c1">
+                        <img src="images/t1.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                    <div class="collage-item c2">
+                        <img src="images/t2.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                    <div class="collage-item c3">
+                        <img src="images/t3.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                    <div class="collage-item c4">
+                        <img src="images/t4.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                    <div class="collage-item c5">
+                        <img src="images/t5.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                    <div class="collage-item c6">
+                        <img src="images/t6.jpg" alt="" onerror="this.style.display='none';">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISTA 3: DIRECTORIO DE ARTISTAS-->
+        <section id="vista-directorio" class="vista seccion-fondo">
+
+            <div class="contenedor-directorio">
+                <div class="directorio-header">
+                    <h2>ARTISTAS</h2>
+                    <p>Encuentra al artista que entienda tu idea</p>
+                    <div class="barras-busqueda">
+                        <input type="text" id="busqueda-especialidad" placeholder="especialidad" oninput="filtrarDirectorio()">
+                        <input type="text" id="busqueda-lugar" placeholder="Lugar" oninput="filtrarDirectorio()">
+                    </div>
+                </div>
+                <!-- Tarjetas generadas dinámicamente desde funtion.js -->
+                <div id="grid-artistas" class="grid-artistas"></div>
+            </div>
+        </section>
+
+
+        <!-- VISTA 4: PERFIL ARTISTA Y ESTUDIO-->
+        <section id="vista-perfil" class="vista seccion-fondo">
+            <div class="contenedor-perfil" id="contenido-perfil"></div>
+        </section>
+
+        <!--VISTA 5: GUÍA DE CUIDADOS (ANTES Y DESPUÉS)-->
+        <section id="vista-cuidados" class="vista seccion-fondo">
+           <div class="contenedor-cuidados">
+            <div class="cuidados-header">
+                <h2>GUÍA DE CUIDADOS</h2>
+                <p>Tu tatuaje es una obra de arte y una herida abierta. Sigue estas recomendaciones para una cicatrización perfecta.</p>
+            </div>
+             <div class="grid-cuidados">
+
+            <!-- 1: ANTES DE LA SESIÓN -->
+            <article class="tarjeta-cuidado">
+                <div class="cuidado-etapa">01 · PREPARACIÓN</div>
+                <h3>ANTES DE TU SESIÓN</h3>
+                <ul>
+                    <li><strong>Descansa e hidrátate:</strong> Duerme bien la noche anterior y toma abundante agua para que tu piel esté elástica.</li>
+                    <li><strong>Come antes de ir:</strong> No vayas en ayunas; una comida completa evita mareos o bajones de presión.</li>
+                    <li><strong>Cero alcohol:</strong> Evita bebidas alcohólicas o anticoagulantes 24 horas antes, ya que aumentan el sangrado.</li>
+                    <li><strong>Ropa cómoda:</strong> Usa prendas holgadas y oscuras que permitan acceder fácilmente a la zona a tatuar.</li>
+                </ul>
+            </article>
+
+            <!-- 2: PRIMERAS HORAS -->
+            <article class="tarjeta-cuidado">
+                <div class="cuidado-etapa">02 · DÍA DEL TATUAJE</div>
+                <h3>PRIMERAS HORAS</h3>
+                <ul>
+                    <li><strong>Respeta el parche:</strong> Retira el film plástico según el tiempo indicado por tu artista (generalmente entre 2 y 4 horas).</li>
+                    <li><strong>Primer lavado:</strong> Lava suavemente con agua tibia y jabón neutro sin perfume usando solo las yemas de tus dedos.</li>
+                    <li><strong>Secado sin fricción:</strong> Seca dando pequeños toques con papel absorbente (toalla de cocina), nunca con toallas de tela.</li>
+                    <li><strong>Deja respirar:</strong> Espera unos minutos antes de aplicar una capa muy fina de crema cicatrizante.</li>
+                </ul>
+            </article>
+
+            <!-- 3: CICATRIZACIÓN -->
+            <article class="tarjeta-cuidado">
+                <div class="cuidado-etapa">03 · PRIMERAS 2 SEMANAS</div>
+                <h3>CICATRIZACIÓN DIARIA</h3>
+                <ul>
+                    <li><strong>Hidratación justa:</strong> Aplica crema especializada (Bepanthen o similar) 2 a 3 veces al día en capas delgadas sin saturar.</li>
+                    <li><strong>No arranques costras:</strong> Es normal que pique y se pele; rascarse o quitar pellejos puede arrancar el pigmento.</li>
+                    <li><strong>Evita sumergirlo:</strong> Nada de piscinas, saunas, jacuzzis ni baños largos durante al menos 15 días.</li>
+                    <li><strong>Cuidado con el sol:</strong> En La Paz la radiación UV es alta; mantén el tatuaje cubierto del sol directo mientras sana.</li>
+                </ul>
+            </article>
+
+            <!--4: LARGO PLAZO -->
+            <article class="tarjeta-cuidado">
+                <div class="cuidado-etapa">04 · MANTENIMIENTO</div>
+                <h3>CUIDADO A LARGO PLAZO</h3>
+                <ul>
+                    <li><strong>Protector solar siempre:</strong> Una vez cicatrizado (después del mes), usa bloqueador FPS 50+ para evitar que los colores se opaquen.</li>
+                    <li><strong>Piel hidratada:</strong> Usa crema hidratante corporal diariamente para mantener el contraste y la nitidez de las líneas.</li>
+                    <li><strong>Control con tu artista:</strong> Si notas alguna zona que necesite un retoque tras cicatrizar, consulta con tu tatuador.</li>
+                </ul>
+            </article>
+
+        </div>
+
+        <div class="cuidados-cta">
+            <p>¿Ya tienes todo claro para tu próxima pieza?</p>
+            <button class="boton-portada" onclick="mostrarVista('filtrar')">
+                ENCONTRAR MI ARTISTA
+            </button>
+        </div>
+
+    </div>
+
+</section>
+        
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina" id="estudios">
+        <p>© 2026 TINTA LA PAZ - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+    <!-- CONEXIÓN JAVASCRIPT -->
+    <script src="funtion.js"></script>
+
+</body>
+</html>
